@@ -4,7 +4,7 @@ import LectureViewer  from './pages/LectureViewer';
 
 export default function App() {
   return (
-    <BrowserRouter basename="/reactl_ct/">
+    <BrowserRouter>
       <Routes>
         <Route path="/"              element={<Home />} />
         <Route path="/lecture/:id"   element={<LectureViewer />} />
