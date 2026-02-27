@@ -105,7 +105,7 @@ export default function Home() {
         </div>
 
         {/* Feature highlights */}
-        <div style={{ marginTop: 56, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
+        <div className="features-grid">
           {[
             { icon: '🖼️', title: 'Visual Diagrams', desc: 'Every concept illustrated with clear, animated SVG diagrams you can interact with.' },
             { icon: '⚡', title: 'Live Demos', desc: 'See state, props, and hooks in action with real running React components on the slide.' },

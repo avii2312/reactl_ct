@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { lecture1 } from '../data/lecture1';
 import { lecture2 } from '../data/lecture2';
@@ -15,6 +15,14 @@ export default function LectureViewer() {
 
   const [slide, setSlide] = useState(0);
   const [showHint, setShowHint] = useState(true);
+  const [showSwipeHint, setShowSwipeHint] = useState(false);
+  const touchStartX = useRef(0);
+  const touchEndX = useRef(0);
+  const minSwipeDistance = 50;
+
+  const isMobile = () => {
+    return typeof window !== 'undefined' && window.innerWidth <= 600;
+  };
 
   const total = lecture?.slides.length || 0;
   const progress = ((slide + 1) / total) * 100;
@@ -30,6 +38,37 @@ export default function LectureViewer() {
     return () => clearTimeout(timer);
   }, []);
 
+  // Show swipe hint on mobile
+  useEffect(() => {
+    if (isMobile()) {
+      setShowSwipeHint(true);
+      const timer = setTimeout(() => setShowSwipeHint(false), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [slide]);
+
+  // Touch event handlers for swipe
+  const handleTouchStart = useCallback((e) => {
+    touchStartX.current = e.changedTouches[0].screenX;
+    touchEndX.current = e.changedTouches[0].screenX;
+  }, []);
+
+  const handleTouchMove = useCallback((e) => {
+    touchEndX.current = e.changedTouches[0].screenX;
+  }, []);
+
+  const handleTouchEnd = useCallback(() => {
+    const distance = touchEndX.current - touchStartX.current;
+    const isLeftSwipe = distance < -minSwipeDistance;
+    const isRightSwipe = distance > minSwipeDistance;
+    
+    if (isLeftSwipe) {
+      goNext();
+    } else if (isRightSwipe) {
+      goPrev();
+    }
+  }, [goNext, goPrev]);
+
   const goNext = useCallback(() => {
     if (slide < total - 1) { setSlide(s => s + 1); window.scrollTo(0, 0); }
   }, [slide, total]);
@@ -38,21 +77,21 @@ export default function LectureViewer() {
     if (slide > 0) { setSlide(s => s - 1); window.scrollTo(0, 0); }
   }, [slide]);
 
+  // Touch events for mobile swipe
   useEffect(() => {
-    const handleKey = (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'Space') {
-        e.preventDefault();
-        goNext();
-      }
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        goPrev();
-      }
-      if (e.key === 'Escape') navigate('/');
+    const element = document.querySelector('.slide-area');
+    if (!element) return;
+    
+    element.addEventListener('touchstart', handleTouchStart, { passive: true });
+    element.addEventListener('touchmove', handleTouchMove, { passive: true });
+    element.addEventListener('touchend', handleTouchEnd, { passive: true });
+    
+    return () => {
+      element.removeEventListener('touchstart', handleTouchStart);
+      element.removeEventListener('touchmove', handleTouchMove);
+      element.removeEventListener('touchend', handleTouchEnd);
     };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [goNext, goPrev, navigate]);
+  }, [handleTouchStart, handleTouchMove, handleTouchEnd]);
 
   if (!lecture) {
     return (
@@ -77,7 +116,7 @@ export default function LectureViewer() {
       {/* Top bar */}
       <div className="lecture-topbar">
         <button className="topbar-back" onClick={() => navigate('/')}>
-          ← All Lectures
+          <span>←</span> <span>All Lectures</span>
         </button>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -154,9 +193,22 @@ export default function LectureViewer() {
       </div>
 
       {/* Keyboard hint */}
-      {showHint && (
+      {showHint && !isMobile() && (
         <div className="kbd-hint">
           <kbd>←</kbd> <kbd>→</kbd> to navigate slides &nbsp;·&nbsp; <kbd>Esc</kbd> to exit
+        </div>
+      )}
+
+      {/* Swipe indicator for mobile */}
+      {showSwipeHint && (
+        <div className="swipe-indicator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+          Swipe to navigate
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
         </div>
       )}
     </div>
