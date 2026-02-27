@@ -27,27 +27,16 @@ export default function LectureViewer() {
   const total = lecture?.slides.length || 0;
   const progress = ((slide + 1) / total) * 100;
 
-  useEffect(() => {
-    setSlide(0);
-    setShowHint(true);
-    window.scrollTo(0, 0);
-  }, [lectureId]);
+  // Navigation functions - defined before touch handlers
+  const goNext = useCallback(() => {
+    if (slide < total - 1) { setSlide(s => s + 1); window.scrollTo(0, 0); }
+  }, [slide, total]);
 
-  useEffect(() => {
-    const timer = setTimeout(() => setShowHint(false), 4000);
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Show swipe hint on mobile
-  useEffect(() => {
-    if (isMobile()) {
-      setShowSwipeHint(true);
-      const timer = setTimeout(() => setShowSwipeHint(false), 3000);
-      return () => clearTimeout(timer);
-    }
+  const goPrev = useCallback(() => {
+    if (slide > 0) { setSlide(s => s - 1); window.scrollTo(0, 0); }
   }, [slide]);
 
-  // Touch event handlers for swipe
+  // Touch event handlers for swipe - defined after navigation functions
   const handleTouchStart = useCallback((e) => {
     touchStartX.current = e.changedTouches[0].screenX;
     touchEndX.current = e.changedTouches[0].screenX;
@@ -68,14 +57,6 @@ export default function LectureViewer() {
       goPrev();
     }
   }, [goNext, goPrev]);
-
-  const goNext = useCallback(() => {
-    if (slide < total - 1) { setSlide(s => s + 1); window.scrollTo(0, 0); }
-  }, [slide, total]);
-
-  const goPrev = useCallback(() => {
-    if (slide > 0) { setSlide(s => s - 1); window.scrollTo(0, 0); }
-  }, [slide]);
 
   // Touch events for mobile swipe
   useEffect(() => {
