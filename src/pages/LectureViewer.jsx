@@ -4,8 +4,12 @@ import { lecture1 } from '../data/lecture1';
 import { lecture2 } from '../data/lecture2';
 import { lecture3 } from '../data/lecture3';
 import { lecture4 } from '../data/lecture4';
+import { lecture5 } from '../data/lecture5';
+import { lecture6 } from '../data/lecture6';
+import { lecture7 } from '../data/lecture7';
+import { lecture8 } from '../data/lecture8';
 
-const LECTURES = { 1: lecture1, 2: lecture2, 3: lecture3, 4: lecture4 };
+const LECTURES = { 1: lecture1, 2: lecture2, 3: lecture3, 4: lecture4, 5: lecture5, 6: lecture6, 7: lecture7, 8: lecture8 };
 
 export default function LectureViewer() {
   const { id } = useParams();

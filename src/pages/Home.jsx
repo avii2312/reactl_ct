@@ -3,14 +3,22 @@ import { lecture1 } from '../data/lecture1';
 import { lecture2 } from '../data/lecture2';
 import { lecture3 } from '../data/lecture3';
 import { lecture4 } from '../data/lecture4';
+import { lecture5 } from '../data/lecture5';
+import { lecture6 } from '../data/lecture6';
+import { lecture7 } from '../data/lecture7';
+import { lecture8 } from '../data/lecture8';
 
-const LECTURES = [lecture1, lecture2, lecture3, lecture4];
+const LECTURES = [lecture1, lecture2, lecture3, lecture4, lecture5, lecture6, lecture7, lecture8];
 
 const CARD_COLORS = {
   1: '#e84545',
   2: '#0ea5e9',
   3: '#10b981',
   4: '#8b5cf6',
+  5: '#f59e0b',
+  6: '#10b981',
+  7: '#0ea5e9',
+  8: '#8b5cf6',
 };
 
 export default function Home() {
@@ -33,31 +41,31 @@ export default function Home() {
       {/* Hero */}
       <section className="home-hero">
         <div className="hero-eyebrow">
-          <span>📚</span> React Fundamentals — 4 Visual Lectures
+          <span>📚</span> React Fundamentals — 8 Visual Lectures
         </div>
         <h1 className="hero-title">
           Learn React<br />
           <em>the visual way.</em>
         </h1>
         <p className="hero-desc">
-          4 complete lectures covering everything a beginner needs — from "what is React?" to hooks mastery. Every concept explained with diagrams, live demos, and real code.
+          8 complete lectures covering everything a beginner needs — from "what is React?" to hooks mastery. Every concept explained with diagrams, live demos, and real code.
         </p>
 
         <div className="hero-stats">
           <div className="hero-stat">
-            <span className="hero-stat-num">4</span>
+            <span className="hero-stat-num">8</span>
             <span className="hero-stat-label">Lectures</span>
           </div>
           <div className="hero-stat">
-            <span className="hero-stat-num">41</span>
+            <span className="hero-stat-num">73</span>
             <span className="hero-stat-label">Slides</span>
           </div>
           <div className="hero-stat">
-            <span className="hero-stat-num">12+</span>
+            <span className="hero-stat-num">20+</span>
             <span className="hero-stat-label">Live Demos</span>
           </div>
           <div className="hero-stat">
-            <span className="hero-stat-num">3h</span>
+            <span className="hero-stat-num">6h</span>
             <span className="hero-stat-label">Content</span>
           </div>
         </div>
